@@ -192,7 +192,7 @@ if (!prefersReducedMotion) {
             if (rect.bottom > 0 && rect.top < vh) {
                 const raw = (rect.top + rect.height / 2 - vh / 2) * speed;
                 const offset = Math.max(-140, Math.min(140, raw));
-                el.style.backgroundPosition = `center calc(50% + ${offset.toFixed(1)}px)`;
+                el.style.setProperty("--parallax-y", offset.toFixed(1) + "px");
             }
         });
         parallaxTicking = false;

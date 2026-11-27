@@ -1422,3 +1422,33 @@ input:focus-visible {
 input:focus-visible {
     outline-offset: -2px;
 }
+
+/* Параллакс: фон в псевдоэлементе с запасом ±160px, чтобы не было полос */
+.intro,
+.featured-stories {
+    overflow: hidden;
+}
+
+.intro::before,
+.featured-stories::after {
+    content: "";
+    position: absolute;
+    top: -160px;
+    bottom: -160px;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transform: translateY(var(--parallax-y, 0px));
+    will-change: transform;
+}
+
+.intro::before {
+    background-image: url(../img/intro/background.jpg);
+}
+
+.featured-stories::after {
+    background-image: url(../img/featured-stories/background.jpg);
+}
