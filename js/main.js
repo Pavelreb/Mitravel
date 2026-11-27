@@ -222,3 +222,22 @@ document.querySelectorAll('.menu a[href^="#"]').forEach((link) => {
         }
     });
 });
+
+// --- Плавающие кнопки: бургер и «наверх» ---
+const floatBurger = document.querySelector(".float-burger");
+const scrollTopBtn = document.querySelector(".scroll-top");
+
+function updateFloatButtons() {
+    const y = window.scrollY;
+    floatBurger.classList.toggle("visible", y > 400);
+    scrollTopBtn.classList.toggle("visible", y > 700);
+}
+
+window.addEventListener("scroll", updateFloatButtons, { passive: true });
+updateFloatButtons();
+
+floatBurger.addEventListener("click", openMenu);
+
+scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+});

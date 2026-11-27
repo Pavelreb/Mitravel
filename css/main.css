@@ -1341,3 +1341,72 @@ html {
         transition: none;
     }
 }
+
+/* Плавающие кнопки: бургер и «наверх» */
+.float-btn {
+    position: fixed;
+    z-index: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: rgba(28, 46, 61, 0.85);
+    color: var(--ligth-text-color);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, background-color 0.3s ease;
+}
+
+.float-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.float-btn:hover {
+    background-color: var(--accent-turquoise-color);
+}
+
+.float-burger {
+    top: 24px;
+    right: 24px;
+}
+
+.float-burger-lines {
+    position: relative;
+    display: block;
+    width: 24px;
+    height: 10px;
+}
+
+.scroll-top {
+    bottom: 24px;
+    right: 24px;
+}
+
+@media (max-width: 576px) {
+    .float-btn {
+        width: 46px;
+        height: 46px;
+    }
+
+    .float-burger {
+        top: 16px;
+        right: 16px;
+    }
+
+    .scroll-top {
+        bottom: 16px;
+        right: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .float-btn {
+        transition: none;
+    }
+}
