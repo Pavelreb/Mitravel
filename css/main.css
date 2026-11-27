@@ -745,6 +745,19 @@ body {
     right: 20px;
 }
 
+.video-swiper-button-prev.btn-hover-increase:hover,
+.video-swiper-button-next.btn-hover-increase:hover {
+    transform: translateY(-50%);
+    background-color: rgba(27, 45, 59, 0.75);
+    transition: background-color 0.15s linear;
+}
+
+.video-swiper-button-prev.btn-hover-increase:active,
+.video-swiper-button-next.btn-hover-increase:active {
+    transform: translateY(-50%);
+    background-color: rgba(27, 45, 59, 0.9);
+}
+
 /* Sign Up */
 .sign-up {
     margin-bottom: 94px;
