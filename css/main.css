@@ -1410,3 +1410,15 @@ html {
         transition: none;
     }
 }
+
+/* Фокус-стили для клавиатурной навигации */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent-turquoise-color);
+    outline-offset: 2px;
+}
+
+input:focus-visible {
+    outline-offset: -2px;
+}

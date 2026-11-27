@@ -241,3 +241,10 @@ floatBurger.addEventListener("click", openMenu);
 scrollTopBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
 });
+
+// --- Заглушки ссылок (href="#!") не дёргают страницу и не портят URL ---
+document.querySelectorAll('a[href="#!"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+        e.preventDefault();
+    });
+});
