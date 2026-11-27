@@ -285,7 +285,7 @@ body {
 }
 
 .intro-content-title {
-    font-size: 80px;
+    font-size: clamp(30px, 9.4vw, 80px);
     line-height: 1.05;
     color: var(--ligth-text-color);
     margin-bottom: 40px;
@@ -1125,7 +1125,7 @@ body {
 
 .video-wrap {
     position: relative;
-    width: 1280px;
+    width: min(1280px, 92vw);
     height: auto;
     aspect-ratio: 16 / 9;
 }

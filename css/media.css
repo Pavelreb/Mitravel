@@ -226,7 +226,6 @@
     }
 
     .intro-content-title {
-        font-size: 72px;
         margin-bottom: 25px;
     }
 
@@ -333,8 +332,8 @@
         font-size: 18px;
     }
 
-    .intro-content-title {
-        font-size: 64px;
+    .sign-up-form {
+        width: calc(100vw - 32px);
     }
 
     .intro-stories {
@@ -402,9 +401,19 @@
 }
 
 @media (max-width: 480px) {
-    .intro-content-title {
-        font-size: 44px;
-        line-height: 1.05;
+    .sign-up-form-field {
+        margin-right: 20px;
+        margin-left: 20px;
+    }
+
+    .video-slide {
+        width: 280px;
+        height: 173px;
+    }
+
+    .featured-stories-list {
+        gap: 50px;
+        padding: 60px 24px;
     }
 
     .intro-content-desc {

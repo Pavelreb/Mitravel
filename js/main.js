@@ -4,7 +4,7 @@ const swiperIntro = new Swiper('.intro-swiper', {
     // Optional parameters
     direction: 'horizontal',
     loop: true,
-    allowTouchMove: false,
+    allowTouchMove: true,
 
     // Navigation arrows
     navigation: {
