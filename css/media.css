@@ -291,7 +291,17 @@
 
     .video-swiper-button-prev,
     .video-swiper-button-next {
-        display: none;
+        width: 36px;
+        height: 52px;
+        --swiper-navigation-size: 20px;
+    }
+
+    .video-swiper-button-prev {
+        left: 10px;
+    }
+
+    .video-swiper-button-next {
+        right: 10px;
     }
 
     .sing-up-content {

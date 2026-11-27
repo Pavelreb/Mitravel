@@ -1087,7 +1087,9 @@ body {
 }
 
 .footer-bottom-list {
-    gap: 30px;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    column-gap: 30px;
 }
 
 /* Modals */
