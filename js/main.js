@@ -54,27 +54,54 @@ const menu = document.querySelector(".menu");
 const menuBtn = document.querySelector(".btn-menu");
 const menuCloseBtn = document.querySelector(".menu-close-btn");
 
-menuBtn.addEventListener("click", () => {
+function openMenu() {
     body.classList.add("no-scroll");
     site.classList.add("overlap");
     menu.classList.add("activ-menu");
-});
+}
 
-menuCloseBtn.addEventListener("click", () => {
+function closeMenu() {
     body.classList.remove("no-scroll");
     site.classList.remove("overlap");
     menu.classList.remove("activ-menu");
+}
+
+menuBtn.addEventListener("click", openMenu);
+menuCloseBtn.addEventListener("click", closeMenu);
+
+// Close menu by click on the dimmed area
+site.addEventListener("click", (e) => {
+    if (site.classList.contains("overlap") && e.target === site) {
+        closeMenu();
+    }
 });
 
-// Video player
+// Video players — initialize Video.js on EVERY .video-js element
 
-videojs(document.querySelector(".video-js"));
+const players = [];
+document.querySelectorAll(".video-js").forEach((el) => {
+    players.push(videojs(el));
+});
 
 // Modals
 
 const btnPlay = document.querySelectorAll(".btn-play");
 const modalOverlay = document.querySelector(".modal-overlay");
 const modals = document.querySelectorAll(".modal");
+const modalCloseBtn = document.querySelector(".modal-close");
+
+function closeModals() {
+    modalOverlay.classList.remove("modal-overlay--visible");
+    modals.forEach((el) => {
+        el.classList.remove("modal--visible");
+    });
+    // Stop playback so the sound does not continue in background
+    players.forEach((player) => {
+        if (player && !player.paused()) {
+            player.pause();
+        }
+    });
+}
 
 btnPlay.forEach((el) => {
     el.addEventListener("click", (e) => {
@@ -87,11 +114,23 @@ btnPlay.forEach((el) => {
     });
 });
 
+modalCloseBtn.addEventListener("click", closeModals);
+
 modalOverlay.addEventListener("click", (e) => {
     if (e.target == modalOverlay) {
-        modalOverlay.classList.remove("modal-overlay--visible");
-        modals.forEach((el) => {
-            el.classList.remove("modal--visible");
-        });
+        closeModals();
+    }
+});
+
+// Esc closes menu and modals
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        if (modalOverlay.classList.contains("modal-overlay--visible")) {
+            closeModals();
+        }
+        if (menu.classList.contains("activ-menu")) {
+            closeMenu();
+        }
     }
 });
