@@ -134,3 +134,91 @@ document.addEventListener("keydown", (e) => {
         }
     }
 });
+
+// ============================================================
+// Wow effects
+// ============================================================
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!prefersReducedMotion) {
+    // --- Появление секций при скролле (класс .reveal добавляется только здесь,
+    //     поэтому без JS контент никогда не остаётся скрытым) ---
+    const revealTargets = [
+        [".become-title", 0],
+        [".become-item", 0.12],
+        [".featured-stories-main-stories", 0],
+        [".featured-stories-item", 0.1],
+        [".featured-videos-title", 0],
+        [".featured-videos-title-desc", 0.1],
+        [".video-swiper", 0],
+        [".sing-up-content", 0],
+        [".sign-up-form", 0.15],
+        [".inspirations-title", 0],
+        [".inspirations-desc", 0.1],
+        [".inspirations-item", 0.08],
+        [".footer-colomns", 0.1],
+    ];
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("reveal-visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+    revealTargets.forEach(([selector, step]) => {
+        document.querySelectorAll(selector).forEach((el, i) => {
+            el.classList.add("reveal");
+            el.style.setProperty("--reveal-delay", (i * step).toFixed(2) + "s");
+            revealObserver.observe(el);
+        });
+    });
+
+    // --- Лёгкий параллакс фоновых изображений ---
+    const parallaxEls = [
+        { el: document.querySelector(".intro"), speed: 0.12 },
+        { el: document.querySelector(".featured-stories"), speed: 0.18 },
+    ].filter((item) => item.el);
+
+    let parallaxTicking = false;
+
+    function updateParallax() {
+        const vh = window.innerHeight;
+        parallaxEls.forEach(({ el, speed }) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < vh) {
+                const raw = (rect.top + rect.height / 2 - vh / 2) * speed;
+                const offset = Math.max(-140, Math.min(140, raw));
+                el.style.backgroundPosition = `center calc(50% + ${offset.toFixed(1)}px)`;
+            }
+        });
+        parallaxTicking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+        if (!parallaxTicking) {
+            requestAnimationFrame(updateParallax);
+            parallaxTicking = true;
+        }
+    }, { passive: true });
+
+    updateParallax();
+}
+
+// --- Плавный скролл к секциям из меню (меню закрывается перед прокруткой) ---
+document.querySelectorAll('.menu a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+        const id = link.getAttribute("href");
+        if (id && id.length > 1 && id !== "#!") {
+            const target = document.querySelector(id);
+            if (target) {
+                e.preventDefault();
+                closeMenu();
+                target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+            }
+        }
+    });
+});

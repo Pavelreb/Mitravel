@@ -1189,3 +1189,155 @@ body {
 .modal-close:hover .modal-close-line {
     background-color: var(--accent-dawn-color);
 }
+
+/* ============================================================
+   Wow effects: scroll reveal, hero cascade, parallax, hovers
+   ============================================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Scroll reveal (класс .reveal добавляется только через JS) */
+.reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--reveal-delay, 0s);
+    will-change: opacity, transform;
+}
+
+.reveal.reveal-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Каскадная анимация первого экрана при загрузке */
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes hero-fade-down {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes hero-zoom-out {
+    from {
+        transform: scale(1.12);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.header {
+    animation: hero-fade-down 0.7s ease both;
+}
+
+.intro-content-link {
+    animation: hero-fade-up 0.8s ease 0.1s both;
+}
+
+.intro-content-title {
+    animation: hero-fade-up 0.8s ease 0.25s both;
+}
+
+.intro-content-desc {
+    animation: hero-fade-up 0.8s ease 0.4s both;
+}
+
+.intro-content-btn {
+    animation: hero-fade-up 0.8s ease 0.55s both;
+}
+
+.intro-stories {
+    animation: hero-fade-up 0.9s ease 0.7s both;
+}
+
+.intro-slide {
+    animation: hero-zoom-out 6s ease-out both;
+}
+
+/* Ховеры на карточках */
+.become-item img {
+    transition: transform 0.6s ease;
+}
+
+.become-item:hover img {
+    transform: scale(1.06);
+}
+
+.inspirations-item-img img {
+    transition: transform 0.8s ease;
+}
+
+.inspirations-item:hover .inspirations-item-img img {
+    transform: scale(1.08);
+}
+
+.video-slide-img {
+    overflow: hidden;
+}
+
+.video-slide-img img {
+    transition: transform 0.6s ease;
+}
+
+.video-slide:hover .video-slide-img img {
+    transform: scale(1.05);
+}
+
+.featured-stories-item {
+    transition: transform 0.3s ease;
+}
+
+.featured-stories-item:hover {
+    transform: translateX(8px);
+}
+
+.featured-stories-item-title {
+    transition: color 0.3s ease;
+}
+
+.featured-stories-item:hover .featured-stories-item-title {
+    color: var(--accent-turquoise-color, #73afba);
+}
+
+/* Уважение к prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .header,
+    .intro-content-link,
+    .intro-content-title,
+    .intro-content-desc,
+    .intro-content-btn,
+    .intro-stories,
+    .intro-slide {
+        animation: none;
+    }
+
+    .become-item img,
+    .inspirations-item-img img,
+    .video-slide-img img,
+    .featured-stories-item,
+    .featured-stories-item-title {
+        transition: none;
+    }
+}
